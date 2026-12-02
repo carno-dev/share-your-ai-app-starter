@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Packing List</title>
+  <meta name="description" content="A simple trip packing list. Start from a template, check things off, and never forget your charger again.">
+  <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16171a" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%B3%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to list</a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <h1 class="brand"><span aria-hidden="true">🧳</span> Packing List</h1>
+      <div class="trip-picker">
+        <label for="trip-select" class="sr-only">Trip</label>
+        <select id="trip-select"></select>
+        <button type="button" class="btn btn-ghost" id="new-trip-btn">New trip</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="summary card" aria-labelledby="trip-name-label">
+      <div class="summary-text">
+        <label id="trip-name-label" for="trip-name" class="eyebrow">Trip</label>
+        <input id="trip-name" class="trip-name" type="text" autocomplete="off" spellcheck="false" maxlength="60">
+        <p class="progress-text" id="progress-text" aria-live="polite"></p>
+      </div>
+      <div class="ring" role="img" id="progress-ring" aria-label="">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <circle class="ring-track" cx="20" cy="20" r="16"></circle>
+          <circle class="ring-fill" id="ring-fill" cx="20" cy="20" r="16"></circle>
+        </svg>
+        <span class="ring-label" id="ring-label">0%</span>
+      </div>
+    </section>
+
+    <form class="add card" id="add-form" autocomplete="off">
+      <label for="add-item" class="sr-only">Item to pack</label>
+      <input id="add-item" type="text" placeholder="Add something to pack…" maxlength="80" required>
+      <label for="add-category" class="sr-only">Category</label>
+      <select id="add-category"></select>
+      <button type="submit" class="btn btn-primary">Add</button>
+    </form>
+
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="Show">
+        <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="chip" data-filter="todo" aria-pressed="false">To pack</button>
+        <button type="button" class="chip" data-filter="packed" aria-pressed="false">Packed</button>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-ghost" id="uncheck-btn">Uncheck all</button>
+        <button type="button" class="btn btn-ghost" id="copy-btn">Copy as text</button>
+        <button type="button" class="btn btn-ghost danger" id="delete-trip-btn">Delete trip</button>
+      </div>
+    </div>
+
+    <div id="list" class="list"></div>
+
+    <p class="empty card" id="empty" hidden>Nothing here yet. Add your first item above, or start a new trip from a template.</p>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Saved in this browser only. <a href="https://github.com/carno-dev/share-your-ai-app-starter">Make your own</a>.</p>
+  </footer>
+
+  <dialog id="new-trip-dialog" aria-labelledby="new-trip-title">
+    <form method="dialog" id="new-trip-form">
+      <h2 id="new-trip-title">New trip</h2>
+      <label for="new-trip-name">Name</label>
+      <input id="new-trip-name" type="text" placeholder="e.g. Lisbon in May" maxlength="60" required>
+      <fieldset>
+        <legend>Start from</legend>
+        <div class="templates" id="template-options"></div>
+      </fieldset>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-ghost" id="cancel-trip-btn">Cancel</button>
+        <button type="submit" class="btn btn-primary" value="create">Create trip</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

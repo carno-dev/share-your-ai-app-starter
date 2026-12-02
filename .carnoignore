@@ -1,0 +1,7 @@
+# Files Carno leaves out when it puts this folder online.
+# (Same syntax as .gitignore. .gitignore is respected too.)
+docs/
+README.md
+AGENTS.md
+CLAUDE.md
+LICENSE

@@ -1,0 +1,13 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Carno CLI link folder (which app this folder deploys to)
+.carno/
+
+# Local secrets, never commit or upload these
+.env
+.env.*
